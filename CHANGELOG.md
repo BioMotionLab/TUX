@@ -1,3 +1,10 @@
+## [5.0.1](https://github.com/BioMotionLab/TUX/compare/release/5.0.0...release/5.0.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* remove editor-only using lines from Session.cs ([70a4c71](https://github.com/BioMotionLab/TUX/commit/70a4c7194f4b6e4921ade334c90aef55500dfe85))
+
 # [5.0.0](https://github.com/BioMotionLab/TUX/compare/release/4.0.6...release/5.0.0) (2024-05-22)
 
 
