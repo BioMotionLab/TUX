@@ -7,6 +7,7 @@ on:
 permissions:
   contents: write
   actions: write
+  id-token: write # npm trusted publishing (OIDC)
 
 jobs:
   release:
@@ -29,7 +30,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Check semantic release worked
         if: steps.semantic.outputs.new_release_published == 'true'
         run: |
@@ -73,17 +73,19 @@ jobs:
           TAG: ${{ steps.semantic.outputs.new_release_version }}
       - name: Setup Node
         if: steps.semantic.outputs.new_release_published == 'true'
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
-          node-version: 12
+          node-version: 24
           registry-url: https://registry.npmjs.org/
+      # No NPM_TOKEN: npm authenticates this workflow through trusted publishing
+      # (OIDC), configured on npmjs.com for BioMotionLab/TUX semantic_release.yml.
+      # Trusted publishing needs npm 11.5.1 or later.
       - name: Publish to npm
         if: steps.semantic.outputs.new_release_published == 'true'
         run: |
+          npm install -g npm@latest
           yarn install
           git checkout upm
           npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
 
 
